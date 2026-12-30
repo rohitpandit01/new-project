@@ -5,163 +5,42 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>For Khushi ❤️</title>
-
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;display:flex;
+ justify-content:center;align-items:center;
+ text-align:center;font-family:Arial;
+ background:linear-gradient(135deg,#ffd6e7,#fff0f6,#ffb8d2);
+ padding:20px;color:#a83270
 }
-
-body {
-  min-height: 100vh;
-  background: linear-gradient(135deg, #ffe0ed, #fff5fa, #ffc5dc);
-  font-family: Georgia, serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
+.card{
+ background:#ffffffc9;padding:40px 25px;
+ border-radius:25px;max-width:420px;width:100%;
+ box-shadow:0 10px 35px #e8439340;
+ animation:up 1s ease
 }
-
-.container {
-  width: 90%;
-  max-width: 500px;
-  text-align: center;
-  padding: 25px;
-  animation: appear 1.2s ease;
+h1{color:#e84393;font-size:38px}
+p{line-height:1.8}
+button{
+ background:#e84393;color:white;border:0;
+ padding:15px 28px;border-radius:30px;
+ font-size:16px;cursor:pointer;margin-top:20px
 }
-
-.top {
-  color: #d94b8a;
-  font-size: 15px;
-  letter-spacing: 3px;
-}
-
-h1 {
-  color: #e84393;
-  font-size: 55px;
-  margin: 25px 0;
-  text-shadow: 2px 3px white;
-}
-
-p {
-  color: #a83270;
-  font-size: 18px;
-  line-height: 1.8;
-}
-
-.card {
-  background: rgba(255,255,255,.8);
-  padding: 35px 20px;
-  border-radius: 25px;
-  margin-top: 35px;
-  box-shadow: 0 10px 35px #e8439330;
-}
-
-h2 {
-  color: #e84393;
-  margin-bottom: 20px;
-}
-
-button {
-  margin-top: 25px;
-  background: linear-gradient(135deg,#ff82b5,#e84393);
-  border: none;
-  padding: 16px 35px;
-  border-radius: 40px;
-  color: white;
-  font-size: 17px;
-  cursor: pointer;
-  box-shadow: 0 5px 20px #e8439350;
-}
-
-button:hover {
-  transform: scale(1.08);
-}
-
-.heart {
-  position: absolute;
-  bottom: -30px;
-  animation: float 7s linear infinite;
-  pointer-events: none;
-}
-
-@keyframes float {
-  to {
-    transform: translateY(-110vh) rotate(360deg);
-    opacity: 0;
-  }
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
+.heart{font-size:45px;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.2)}}
+@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
 </style>
 </head>
-
 <body>
-
-<div class="container">
-
-  <div class="top">✧ A SPECIAL SURPRISE ✧</div>
-
-  <h1>Hey Khushi ❤️</h1>
-
-  <p>
-    I made something special for you...
-  </p>
-
-  <div class="card">
-
-    <h2>🎀 Welcome 🎀</h2>
-
-    <p>
-      A little surprise, made with
-      lots of love and happiness.
-    </p>
-
-    <h2 style="margin-top:25px">
-      Are you ready? 💗
-    </h2>
-
-    <button onclick="nextPage()">
-      Let's Begin 💕 →
-    </button>
-
-  </div>
-
-  <p style="margin-top:25px">
-    ♡ ♡ ♡ ♡ ♡
-  </p>
-
+<div class="card">
+ <div class="heart">💗</div>
+ <h1>Hey Khushi!</h1>
+ <p>Maine tumhare liye kuch special banaya hai...</p>
+ <p>Bas ek chhoti si journey hai, jo sirf tumhare liye hai. ❤️</p>
+ <button onclick="location.href='countdown.html'">
+ Let's Begin 💕 →
+ </button>
 </div>
-
-<script>
-function nextPage() {
-  window.location.href = "countdown.html";
-}
-
-function createHeart() {
-  const heart = document.createElement("div");
-  heart.className = "heart";
-  heart.innerHTML = "💗";
-  heart.style.left = Math.random()*100 + "vw";
-  heart.style.fontSize = "20px";
-
-  document.body.appendChild(heart);
-
-  setTimeout(() => heart.remove(),7000);
-}
-
-setInterval(createHeart,500);
-</script>
-
 </body>
 </html>
