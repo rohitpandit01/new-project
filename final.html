@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;display:flex;
+ justify-content:center;align-items:center;
+ text-align:center;font-family:Arial;
+ background:linear-gradient(135deg,#350d30,#79234f,#210c2c);
+ color:white;padding:20px;overflow:hidden
+}
+.card{
+ max-width:500px;width:100%;padding:35px 22px;
+ background:#ffffff12;border:1px solid #ffffff35;
+ border-radius:25px;backdrop-filter:blur(8px)
+}
+h1{color:#ffb5d5;font-size:42px;line-height:1.3}
+h2{color:#ffd0e4}
+.gift{font-size:90px;cursor:pointer;transition:.3s}
+.gift:hover{transform:scale(1.15)}
+#surprise{display:none;animation:show 1s ease}
+.year{font-size:65px;color:#ff8cbd;text-shadow:0 0 25px #ff69a5}
+button{
+ background:#ff69a5;color:white;border:0;
+ padding:13px 22px;border-radius:30px;
+ cursor:pointer;margin-top:20px;font-size:15px
+}
+.spark{
+ position:fixed;top:-20px;
+ animation:fall 4s linear forwards;
+ pointer-events:none
+}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg);opacity:0}
+}
+@keyframes show{
+ from{opacity:0;transform:scale(.7)}
+ to{opacity:1;transform:scale(1)}
+}
+</style>
+</head>
+<body>
+<div class="card">
+
+<div id="opening">
+<h2>Khushi, one last surprise... 💗</h2>
+<p>Ye tumhare liye hai!</p>
+<div class="gift" onclick="openGift()">🎁</div>
+<p>Tap the gift to open ❤️</p>
+</div>
+
+<div id="surprise">
+<h1>HAPPY NEW YEAR</h1>
+<div class="year">2027</div>
+
+<div style="font-size:55px;margin:15px">🎉✨💗✨🎉</div>
+
+<h2>Dear Khushi ❤️</h2>
+
+<p style="line-height:1.9">
+Naya saal tumhari life mein dher saari
+khushiyan lekar aaye. Tumhare har sapne
+poore hon aur tumhari life ka har din
+ek beautiful memory ban jaaye.
+</p>
+
+<p style="line-height:1.9">
+Thank you meri life ka ek special part
+hone ke liye. Bas hamesha khush rehna
+aur apni smile kabhi mat khona. ❤️
+</p>
+
+<h2>Wishing You 365 Days Of Happiness! 💕</h2>
+
+<h1 style="font-size:25px">Once Again, Happy New Year Khushi! ❤️</h1>
+</div>
+
+<button onclick="location.href='letter.html'">← Back</button>
+
+</div>
+
+<script>
+function openGift(){
+ document.getElementById("opening").style.display="none";
+ document.getElementById("surprise").style.display="block";
+
+ for(let i=0;i<100;i++){
+  let s=document.createElement("div");
+  s.className="spark";
+  s.textContent=["💖","✨","🎉","💕","⭐"][Math.floor(Math.random()*5)];
+  s.style.left=Math.random()*100+"vw";
+  s.style.animationDelay=Math.random()*2+"s";
+  s.style.fontSize=(15+Math.random()*25)+"px";
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),6000);
+ }
+}
+</script>
+</body>
+</html>
