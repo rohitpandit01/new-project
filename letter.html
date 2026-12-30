@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Letter For Khushi 💌</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;display:flex;
+ justify-content:center;align-items:center;
+ background:linear-gradient(135deg,#ffe0ed,#fff5fa);
+ font-family:Georgia,serif;padding:20px;text-align:center
+}
+.container{max-width:500px;width:100%}
+h1{color:#e84393}
+p{color:#a83270;line-height:1.9}
+.envelope{
+ width:260px;height:175px;background:#ff85b5;
+ margin:40px auto;position:relative;
+ border-radius:8px;cursor:pointer;
+ box-shadow:0 12px 30px #e8439350
+}
+.flap{
+ position:absolute;top:0;left:0;
+ border-left:130px solid transparent;
+ border-right:130px solid transparent;
+ border-top:105px solid #e84393;
+ transform-origin:top;transition:.7s;z-index:3
+}
+.envelope.open .flap{transform:rotateX(180deg)}
+.letter{
+ position:absolute;background:white;
+ width:90%;height:90%;top:5%;left:5%;
+ display:flex;justify-content:center;align-items:center;
+ border-radius:8px;transition:.7s
+}
+.envelope.open .letter{transform:translateY(-110px)}
+.seal{position:absolute;top:70px;left:110px;z-index:4;font-size:35px}
+.envelope.open .seal{opacity:0}
+.message{
+ display:none;background:white;border-radius:20px;
+ padding:22px;margin-top:20px;
+ box-shadow:0 10px 30px #e8439330
+}
+.message.show{display:block}
+button{
+ background:#e84393;color:white;border:0;
+ padding:13px 22px;border-radius:30px;
+ margin:10px;cursor:pointer
+}
+</style>
+</head>
+<body>
+<div class="container">
+ <h1>Ek Chhota Sa Letter 💌</h1>
+ <p>Khushi, tumhare liye kuch likha hai...</p>
+ <p>Envelope par click karna ❤️</p>
+ <div class="envelope" id="envelope" onclick="openLetter()">
+  <div class="letter">For Khushi ❤️</div>
+  <div class="flap"></div>
+  <div class="seal">❤️</div>
+ </div>
+ <div class="message" id="message">
+  <h2 style="color:#e84393">Dear Khushi ❤️</h2>
+  <p>Pata nahi kaise kahun, lekin tum meri life ka ek bahut hi special hissa ho.</p>
+  <p>Main ye nahi kahunga ki har din perfect hoga, lekin meri dua hai ki tumhare har din mein kuch na kuch achha zaroor ho.</p>
+  <p>Tumhari smile hamesha aisi hi rahe, tumhare saare dreams poore hon aur tumhe woh sab mile jiski tum haqdar ho.</p>
+  <h3 style="color:#e84393">Tum bahut special ho! ❤️</h3>
+  <p>Happy New Year, Khushi! 💗</p>
+  <p>— Someone who cares about you ❤️</p>
+ </div>
+ <button onclick="location.href='message.html'">← Back</button>
+ <button onclick="location.href='surprise.html'">Final Surprise 🎁 →</button>
+</div>
+<script>
+function openLetter(){
+ document.getElementById("envelope").classList.add("open");
+ setTimeout(()=>document.getElementById("message").classList.add("show"),700);
+}
+</script>
+</body>
+</html>
