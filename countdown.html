@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Countdown For Khushi ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg,#ffe0ed,#fff5fa,#ffc5dc);
+  font-family: Georgia,serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 90%;
+  max-width: 550px;
+  padding: 25px;
+  animation: appear 1s ease;
+}
+
+h1 {
+  color: #e84393;
+  font-size: 55px;
+  margin: 20px 0;
+  text-shadow: 2px 3px white;
+}
+
+h2 {
+  color: #e84393;
+  margin-bottom: 20px;
+}
+
+p {
+  color: #a83270;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.card {
+  background: #ffffffd9;
+  border-radius: 25px;
+  padding: 30px 15px;
+  margin: 25px 0;
+  box-shadow: 0 10px 35px #e8439330;
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.time {
+  background: #ffe4f0;
+  padding: 20px 8px;
+  border-radius: 18px;
+  border: 1px solid #ffc2dc;
+}
+
+.time span {
+  display: block;
+  color: #e84393;
+  font-size: 35px;
+  font-weight: bold;
+}
+
+.time small {
+  color: #a83270;
+  font-size: 13px;
+}
+
+button {
+  background: #ff69a5;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 25px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 10px 5px;
+}
+
+button:hover {
+  background: #e84393;
+  transform: scale(1.05);
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  animation: float 6s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <p>✧ SOMETHING SPECIAL IS COMING ✧</p>
+
+  <h1>2027 ✨</h1>
+
+  <div class="card">
+
+    <h2>Dear Khushi 💗</h2>
+
+    <p>
+      A beautiful new chapter is waiting
+      for you...
+    </p>
+
+    <div class="countdown" id="countdown">
+
+      <div class="time">
+        <span id="days">00</span>
+        <small>DAYS</small>
+      </div>
+
+      <div class="time">
+        <span id="hours">00</span>
+        <small>HOURS</small>
+      </div>
+
+      <div class="time">
+        <span id="minutes">00</span>
+        <small>MINUTES</small>
+      </div>
+
+      <div class="time">
+        <span id="seconds">00</span>
+        <small>SECONDS</small>
+      </div>
+
+    </div>
+
+    <h2 id="message">Every second brings us closer! ❤️</h2>
+
+  </div>
+
+  <button onclick="location.href='index.html'">
+    ← Back
+  </button>
+
+  <button onclick="location.href='message.html'">
+    Next Surprise 💕 →
+  </button>
+
+  <p style="margin-top:20px">♡ Made for Khushi ♡</p>
+
+</div>
+
+<script>
+
+const target = new Date("2027-01-01T00:00:00+05:30").getTime();
+
+function updateCountdown() {
+
+  const now = Date.now();
+  const difference = target - now;
+
+  if (difference <= 0) {
+
+    document.getElementById("countdown").innerHTML =
+      "<h2>🎉 HAPPY NEW YEAR 2027 🎉</h2>";
+
+    document.getElementById("message").innerHTML =
+      "A beautiful new beginning, Khushi! ❤️";
+
+    return;
+  }
+
+  document.getElementById("days").innerText =
+    Math.floor(difference / (1000*60*60*24));
+
+  document.getElementById("hours").innerText =
+    Math.floor(difference / (1000*60*60) % 24);
+
+  document.getElementById("minutes").innerText =
+    Math.floor(difference / (1000*60) % 60);
+
+  document.getElementById("seconds").innerText =
+    Math.floor(difference / 1000 % 60);
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+function createHeart() {
+
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random()*100+"vw";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(),6000);
+}
+
+setInterval(createHeart,600);
+
+</script>
+
+</body>
+</html>
